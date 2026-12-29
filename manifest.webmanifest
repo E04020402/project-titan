@@ -1,0 +1,11 @@
+{
+  "name": "پروژه تایتان",
+  "short_name": "تایتان",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#111111",
+  "description": "برنامه تمرین خانگی و ثبت پیشرفت"
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="برنامه تمرین خانگی و ثبت پیشرفت PROJECT TITAN">
+<link rel="manifest" href="manifest.webmanifest">
+<title>پروژه تایتان</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--red:#e53935;--muted:#b7b7b7;--line:#343434;--green:#70c58a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.65}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#260d0d,#111 65%);border-bottom:1px solid #3a2020}
+.brand{font-size:12px;letter-spacing:2px;color:#ff7773;font-weight:bold}.hero{font-size:27px;font-weight:900;margin:5px 0}.sub{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
+button,.tab{border:1px solid var(--line);background:var(--panel2);color:#fff;border-radius:12px;padding:10px 8px;font:inherit;font-size:13px;cursor:pointer}
+.tab.active,button.primary{background:var(--red);border-color:var(--red);font-weight:bold}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}.muted{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#261919;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;color:#ff6864;font-size:23px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border-top:0}
+input,select,textarea{background:#101010;color:white;border:1px solid #444;border-radius:9px;padding:10px;font:inherit;width:100%;margin:5px 0}
+label{font-size:12px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.smallbtn{padding:7px 10px;font-size:12px}.checkline{display:flex;align-items:center;gap:9px;margin:8px 0}.checkline input{width:auto;margin:0;accent-color:var(--red)}
+.hidden{display:none!important}.notice{background:#2b2114;border:1px solid #69502c;padding:11px;border-radius:12px;font-size:12px;color:#f0d9ad}
+.good{color:var(--green)}.danger{color:#ff7773}
+footer{position:fixed;bottom:0;left:0;right:0;background:#111e;border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--muted);font-size:11px;backdrop-filter:blur(8px)}
+.progress{height:8px;background:#333;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--red);width:0}
+ul{padding-right:20px;margin:6px 0}a{color:#ff8a86}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">PROJECT TITAN</div>
+ <div class="hero">قوی‌تر از دیروز</div>
+ <div class="sub">سامانه تمرین خانگی و ثبت پیشرفت • نسخه آغازین</div>
+</header>
+<main>
+ <div class="stats">
+  <div class="stat"><b id="pushStat">۱۰</b><span class="muted">شنا (شروع)</span></div>
+  <div class="stat"><b id="squatStat">۲۰</b><span class="muted">اسکوات (شروع)</span></div>
+  <div class="stat"><b id="plankStat">۶۰</b><span class="muted">پلانک، ثانیه</span></div>
+ </div>
+ <nav class="tabs">
+  <button class="tab active" data-tab="today">امروز</button>
+  <button class="tab" data-tab="week">برنامه هفتگی</button>
+  <button class="tab" data-tab="log">ثبت تمرین</button>
+  <button class="tab" data-tab="guide">راهنما</button>
+ </nav>
+
+ <section id="today">
+  <div class="card">
+   <div class="row"><h2>تمرین امروز</h2><span class="muted" id="todayDate"></span></div>
+   <p class="muted">برنامه سبک آغازین؛ بین ست‌ها ۶۰ تا ۹۰ ثانیه استراحت کن.</p>
+   <div id="todayWorkout"></div>
+   <button class="primary" style="width:100%;margin-top:12px" onclick="markToday()">ثبت انجام تمرین امروز</button>
+   <p class="muted" id="todayStatus"></p>
+  </div>
+  <div class="card">
+   <h2>هدف‌های این هفته</h2>
+   <div class="row"><span>جلسه‌های انجام‌شده</span><b id="doneCount">۰ از ۳</b></div>
+   <div class="progress"><span id="weekProgress"></span></div>
+   <p class="muted">پیشرفت آرام و منظم بهتر از تمرین سنگین و نامنظم است.</p>
+  </div>
+  <div class="notice">اگر درد تیز، سرگیجه، بی‌حسی یا احساس ناپایداری داشتی، تمرین را متوقف کن. حرکت‌ها نباید با درد انجام شوند.</div>
+ </section>
+
+ <section id="week" class="hidden">
+  <div class="card">
+   <h2>برنامه هفتگی</h2>
+   <div id="weekList"></div>
+  </div>
+  <div class="card">
+   <h2>تمرین آویزان ماندن</h2>
+   <p>فقط اگر میله کاملاً محکم و مناسب وزن تو نصب شده باشد. از ۲ تا ۳ نوبت ۱۰ تا ۱۵ ثانیه‌ای شروع کن؛ لازم نیست هر روز انجام شود. شانه‌ها را کنترل کن و به مفصل آویزان و رها نشو.</p>
+  </div>
+ </section>
+
+ <section id="log" class="hidden">
+  <div class="card">
+   <h2>ثبت رکورد و پیشرفت</h2>
+   <p class="muted">رکوردهای فعلی تو از ارزیابی اولیه وارد شده‌اند. فقط رکوردهای با فرم صحیح را ثبت کن؛ هر بار تا ناتوانی کامل نرو.</p>
+   <div class="grid2">
+    <div><label>شنا صحیح (تکرار)</label><input id="pushInput" type="number" min="0" max="100" value="10"></div>
+    <div><label>اسکوات صحیح (تکرار)</label><input id="squatInput" type="number" min="0" max="150" value="20"></div>
+    <div><label>پلانک (ثانیه)</label><input id="plankInput" type="number" min="0" max="300" value="60"></div>
+    <div><label>آویزان ماندن (ثانیه)</label><input id="hangInput" type="number" min="0" max="180" value="0"></div>
+   </div>
+   <label>یادداشت (اختیاری)</label><textarea id="noteInput" rows="2" placeholder="مثلاً حس تمرین، انرژی یا نکته‌ای درباره فرم حرکت"></textarea>
+   <button class="primary" style="width:100%" onclick="saveLog()">ذخیره رکورد</button>
+   <p id="saveMsg" class="good"></p>
+  </div>
+  <div class="card"><h2>تاریخچه ثبت‌ها</h2><div id="history" class="muted">هنوز رکوردی ثبت نشده است.</div></div>
+ </section>
+
+ <section id="guide" class="hidden">
+  <div class="card">
+   <h2>اصول تمرین امن</h2>
+   <ul>
+    <li>۵ تا ۸ دقیقه گرم‌کردن سبک پیش از تمرین.</li>
+    <li>در هر ست چند تکرار قبل از خراب شدن فرم متوقف شو.</li>
+    <li>وقتی همه ست‌ها آسان و با فرم خوب شدند، فقط کمی تکرار اضافه کن.</li>
+    <li>بین جلسات قدرتی، دست‌کم یک روز برای ریکاوری بگذار.</li>
+    <li>خواب کافی و غذای متنوع برای رشد و ریکاوری مهم‌اند.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h2>تاندون‌ها و مفصل‌ها</h2>
+   <p>تاندون‌ها عضله را به استخوان وصل می‌کنند. آن‌ها با بارگذاری تدریجی و منظم سازگار می‌شوند؛ اما تقویتشان جدا از عضلات و با تمرین جادویی ممکن نیست. شنا، اسکوات کنترل‌شده، بالا آمدن روی پنجه و تمرین قدرتی سبک، مجموعه عضله‌ـ‌تاندون را درگیر می‌کنند.</p>
+   <p class="muted">این برنامه تمرین تخصصی توان‌بخشی نیست. از کشش شدید، پرش‌های زیاد و افزایش ناگهانی حجم تمرین خودداری کن.</p>
+  </div>
+  <div class="card">
+   <h2>درباره شرایط تو</h2>
+   <p>اطلاعات شروع: ۱۷ سال، قد ۱۷۲ سانتی‌متر، وزن حدود ۵۳ تا ۵۴ کیلوگرم، شنا ۱۰، اسکوات ۲۰ و پلانک ۶۰ ثانیه.</p>
+   <p>چون هنوز در سن رشد هستی و گفتی با وجود اشتهای خوب وزن نمی‌گیری و قبلاً وزن کمتری داشتی، بهتر است با همراهی خانواده وضعیت رشد و وزن را با پزشک بررسی کنی. از رژیم محدودکننده یا مکمل افزایش وزن خودسرانه استفاده نکن.</p>
+  </div>
+  <div class="card">
+   <h2>حفظ اطلاعات</h2>
+   <p class="muted">این نسخه اطلاعات را در حافظه مرورگر همین دستگاه نگه می‌دارد. پاک‌کردن داده‌های مرورگر ممکن است آن‌ها را حذف کند.</p>
+   <button onclick="exportData()">خروجی پشتیبان اطلاعات</button>
+  </div>
+ </section>
+</main>
+<footer>PROJECT TITAN • نسخه ۱ • تمرین ایمن، پیشرفت تدریجی</footer>
+<script>
+const days=[
+ ["شنبه","قدرت کل بدن","شنا ۲ ست × ۵ تکرار؛ اسکوات ۲ × ۱۰؛ پل باسن ۲ × ۱۰؛ پلانک ۲ × ۲۰ ثانیه"],
+ ["یکشنبه","ریکاوری","پیاده‌روی آرام ۱۵ تا ۲۰ دقیقه و کشش ملایم"],
+ ["دوشنبه","قدرت کل بدن","شنا ۲ × ۵؛ اسکوات ۲ × ۱۰؛ حرکت پرنده-سگ ۲ × ۸ هر سمت؛ بالا آمدن روی پنجه ۲ × ۱۰"],
+ ["سه‌شنبه","ریکاوری","پیاده‌روی آرام یا استراحت"],
+ ["چهارشنبه","قدرت و کنترل","شنا ۲ × ۵؛ لانج کوتاه با تکیه ۲ × ۶ هر پا؛ پل باسن ۲ × ۱۰؛ پلانک ۲ × ۲۰ ثانیه"],
+ ["پنجشنبه","تحرک و پنجه","پیاده‌روی ۱۵ دقیقه؛ باز و بسته کردن آرام انگشتان و تمرین گرفتن حوله؛ آویزان ماندن اختیاری ۲ × ۱۰ ثانیه"],
+ ["جمعه","استراحت","استراحت کامل یا قدم‌زدن سبک"]
+];
+function faNum(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
+function todayIndex(){return (new Date().getDay()+1)%7}
+function renderWeek(){
+ document.getElementById('weekList').innerHTML=days.map((d,i)=>`<div class="exercise"><div class="row"><b>${d[0]} • ${d[1]}</b>${i===todayIndex()?'<span class="danger">امروز</span>':''}</div><div class="muted">${d[2]}</div></div>`).join('');
+ const i=todayIndex();document.getElementById('todayWorkout').innerHTML=`<h3>${days[i][0]} — ${days[i][1]}</h3><p>${days[i][2]}</p>`;
+}
+function getData(){try{return JSON.parse(localStorage.getItem('titanData')||'{"logs":[],"done":[]}')}catch(e){return {logs:[],done:[]}}}
+function setData(d){localStorage.setItem('titanData',JSON.stringify(d))}
+function refresh(){
+ const d=getData(),now=new Date(),key=now.toISOString().slice(0,10);
+ document.getElementById('todayDate').textContent=now.toLocaleDateString('fa-IR');
+ document.getElementById('doneCount').textContent=faNum(d.done.length)+' از ۳';
+ document.getElementById('weekProgress').style.width=Math.min(100,d.done.length/3*100)+'%';
+ document.getElementById('todayStatus').textContent=d.done.includes(key)?'تمرین امروز ثبت شده است. آفرین!':'بعد از انجام برنامه، دکمه ثبت را بزن.';
+ document.getElementById('history').innerHTML=d.logs.length?d.logs.slice().reverse().map(x=>`<div class="exercise"><b>${x.date}</b><div>شنا ${x.push} • اسکوات ${x.squat} • پلانک ${x.plank} ثانیه • آویزان ${x.hang} ثانیه</div><div class="muted">${x.note||''}</div></div>`).join(''):'هنوز رکوردی ثبت نشده است.';
+}
+function markToday(){const d=getData(),key=new Date().toISOString().slice(0,10);if(!d.done.includes(key))d.done.push(key);setData(d);refresh()}
+function saveLog(){
+ const vals=['pushInput','squatInput','plankInput','hangInput'].map(id=>Number(document.getElementById(id).value));
+ if(vals.some(v=>!Number.isFinite(v)||v<0)){return}
+ const d=getData();d.logs.push({date:new Date().toLocaleDateString('fa-IR'),push:vals[0],squat:vals[1],plank:vals[2],hang:vals[3],note:document.getElementById('noteInput').value});
+ setData(d);document.getElementById('saveMsg').textContent='رکورد ذخیره شد.';refresh();
+}
+function exportData(){const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-titan-backup.json';a.click();URL.revokeObjectURL(a.href)}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['today','week','log','guide'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+renderWeek();refresh();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
